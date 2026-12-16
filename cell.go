@@ -3,7 +3,7 @@ package matrix
 import (
 	"fmt"
 
-	op "github.com/ojsung/basic_stats_calculator/pkg/operand"
+	op "github.com/ojsung/matrix/operand"
 )
 
 type Cell[T op.Number | op.BigNumber] struct {

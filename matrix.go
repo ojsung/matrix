@@ -7,8 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	su "github.com/ojsung/basic_stats_calculator/internal"
-	op "github.com/ojsung/basic_stats_calculator/pkg/operand"
+	op "github.com/ojsung/matrix/operand"
 )
 
 /*
@@ -177,7 +176,7 @@ func (m *Matrix[T, U]) ScalarMul(scalar T) *Matrix[T, U] {
 }
 
 func (m *Matrix[T, U]) FractionalScalarMul(scalar U) (floatMatrix *Matrix[U, U]) {
-	newCells := su.Map(*m.cells, func(cell Cell[T]) Cell[U] {
+	newCells := mapSlice(*m.cells, func(cell Cell[T]) Cell[U] {
 		newCell := Cell[U]{
 			Row:     cell.Row,
 			Column:  cell.Column,
@@ -313,7 +312,7 @@ func (nonZeroDiagonalMatrix *Matrix[T, U]) UpperTriangularize() (triangularizedM
 				operandRows[nextRowIndex] = nextRow
 			}
 		}
-		valueRow := su.Map(row, func(value op.Operand[T]) T {
+		valueRow := mapSlice(row, func(value op.Operand[T]) T {
 			return value.Value
 		})
 		valueRows[rowIndex] = valueRow
@@ -480,7 +479,7 @@ func (m Matrix[T, U]) Inverse() (inverse *Matrix[U, U], isSingular bool, err err
 }
 
 func (m Matrix[T, U]) Transpose() (transpose *Matrix[T, U]) {
-	remappedCells := su.Map(*m.cells, func(cell Cell[T]) Cell[T] {
+	remappedCells := mapSlice(*m.cells, func(cell Cell[T]) Cell[T] {
 		return Cell[T]{
 			Operand: cell.Operand,
 			Row:     cell.Column,
@@ -558,8 +557,8 @@ func (m Matrix[T, U]) CofactorMatrix() (cofactorMatrix *Matrix[T, U], err error)
 
 func (m Matrix[T, U]) String() string {
 	rows := m.GetRows()
-	rowsAsString := su.Map(rows, func(row []T) string {
-		stringRow := su.Map(row, func(value T) string {
+	rowsAsString := mapSlice(rows, func(row []T) string {
+		stringRow := mapSlice(row, func(value T) string {
 			return op.NewOperand(value).String()
 		})
 		return fmt.Sprintln("[", strings.Join(stringRow, ", "), "]")
@@ -692,4 +691,12 @@ func (m Matrix[T, U]) reorderRowsPerfectMatching() (matrix *Matrix[T, U], sign i
 	matrix.reindex()
 
 	return matrix, sign
+}
+
+func mapSlice[T, U any](input []T, mapFunction func(T) U) []U {
+	output := make([]U, len(input))
+	for index, value := range input {
+		output[index] = mapFunction(value)
+	}
+	return output
 }

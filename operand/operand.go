@@ -3,8 +3,6 @@ package operand
 import (
 	"fmt"
 	"math/big"
-
-	bu "github.com/ojsung/basic_stats_calculator/internal/big_utils"
 )
 
 type Number interface {
@@ -76,10 +74,10 @@ func (m Operand[T]) AddValue(summand T) (sum Operand[T]) {
 		if v == nil {
 			println("adding to nil for Operand[*big.Float]. Using default value 0 with 64 bit precision")
 			prec = 64
-			m.Value = any(bu.PrecFloat(prec).Add(bu.PrecFloat(prec).SetInt64(0), any(summand).(*big.Float))).(T)
+			m.Value = any(precFloat(prec).Add(precFloat(prec).SetInt64(0), any(summand).(*big.Float))).(T)
 		} else {
 			prec = v.Prec()
-			m.Value = any(bu.PrecFloat(prec).Add(any(m.Value).(*big.Float), any(summand).(*big.Float))).(T)
+			m.Value = any(precFloat(prec).Add(any(m.Value).(*big.Float), any(summand).(*big.Float))).(T)
 		}
 	case *big.Int:
 		m.Value = any(big.NewInt(0).Add(any(m.Value).(*big.Int), any(summand).(*big.Int))).(T)
@@ -105,10 +103,10 @@ func (m Operand[T]) SubValue(subtrahend T) (difference Operand[T]) {
 		if v == nil {
 			println("subtracting from nil for Operand[*big.Float]. Using default value 0 with 64 bit precision")
 			prec = 64
-			m.Value = any(bu.PrecFloat(prec).Sub(bu.PrecFloat(prec).SetInt64(0), any(subtrahend).(*big.Float))).(T)
+			m.Value = any(precFloat(prec).Sub(precFloat(prec).SetInt64(0), any(subtrahend).(*big.Float))).(T)
 		} else {
 			prec = v.Prec()
-			m.Value = any(bu.PrecFloat(prec).Sub(any(m.Value).(*big.Float), any(subtrahend).(*big.Float))).(T)
+			m.Value = any(precFloat(prec).Sub(any(m.Value).(*big.Float), any(subtrahend).(*big.Float))).(T)
 		}
 	case *big.Int:
 		m.Value = any(big.NewInt(0).Sub(any(m.Value).(*big.Int), any(subtrahend).(*big.Int))).(T)
@@ -132,10 +130,10 @@ func (m Operand[T]) MulValue(multiplier T) (product Operand[T]) {
 		if v == nil {
 			println("multiplying on nil for Operand[*big.Float]. Using default value 0 with 64 bit precision")
 			prec = 64
-			m.Value = any(bu.PrecFloat(prec).SetInt64(0)).(T)
+			m.Value = any(precFloat(prec).SetInt64(0)).(T)
 		} else {
 			prec = v.Prec()
-			m.Value = any(bu.PrecFloat(prec).Mul(any(m.Value).(*big.Float), any(multiplier).(*big.Float))).(T)
+			m.Value = any(precFloat(prec).Mul(any(m.Value).(*big.Float), any(multiplier).(*big.Float))).(T)
 		}
 	case *big.Int:
 		m.Value = any(big.NewInt(1).Mul(any(m.Value).(*big.Int), any(multiplier).(*big.Int))).(T)
@@ -159,10 +157,10 @@ func (m Operand[T]) DivValue(divisor T) (quotient Operand[T]) {
 		if v == nil {
 			println("dividing on nil for Operand[*big.Float]. Using default value 0 with 64 bit precision")
 			prec = 64
-			m.Value = any(bu.PrecFloat(prec).SetInt64(0)).(T)
+			m.Value = any(precFloat(prec).SetInt64(0)).(T)
 		} else {
 			prec = v.Prec()
-			m.Value = any(bu.PrecFloat(prec).Quo(any(m.Value).(*big.Float), any(divisor).(*big.Float))).(T)
+			m.Value = any(precFloat(prec).Quo(any(m.Value).(*big.Float), any(divisor).(*big.Float))).(T)
 		}
 	case *big.Int:
 		m.Value = any(big.NewInt(1).Div(any(m.Value).(*big.Int), any(divisor).(*big.Int))).(T)
@@ -189,7 +187,7 @@ func (m Operand[T]) Zero() (zero Operand[T]) {
 		} else {
 			prec = v.Prec()
 		}
-		return Operand[T]{Value: any(bu.PrecFloat(prec).SetInt64(0)).(T)}
+		return Operand[T]{Value: any(precFloat(prec).SetInt64(0)).(T)}
 	case *big.Int:
 		return Operand[T]{Value: any(big.NewInt(0)).(T)}
 	}
@@ -210,7 +208,7 @@ func (m Operand[T]) Identity() (identity Operand[T]) {
 		} else {
 			prec = v.Prec()
 		}
-		return Operand[T]{Value: any(bu.PrecFloat(prec).SetInt64(1)).(T)}
+		return Operand[T]{Value: any(precFloat(prec).SetInt64(1)).(T)}
 	case *big.Int:
 		return Operand[T]{Value: any(big.NewInt(1)).(T)}
 	}
@@ -231,7 +229,7 @@ func (m Operand[T]) Negation() (negation Operand[T]) {
 		} else {
 			prec = v.Prec()
 		}
-		return Operand[T]{Value: any(bu.PrecFloat(prec).SetInt64(-1)).(T)}
+		return Operand[T]{Value: any(precFloat(prec).SetInt64(-1)).(T)}
 	case *big.Int:
 		return Operand[T]{Value: any(big.NewInt(-1)).(T)}
 	}

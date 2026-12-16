@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	op "github.com/ojsung/basic_stats_calculator/pkg/operand"
+	op "github.com/ojsung/matrix/operand"
 )
 
 func Test_sort(t *testing.T) {
